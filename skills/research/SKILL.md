@@ -1,6 +1,6 @@
 ---
 name: "research"
-description: "Research a question with checked, cited sources."
+description: "Research a question with checked, cited sources. Use only when the user calls /research by name."
 disable-model-invocation: true
 ---
 
@@ -30,8 +30,7 @@ Depth, each with a time limit from start to answer:
 
 Between two depths, take the cheaper one and offer to go deeper at the end.
 
-A request that fits none of the types (latest chatter, a literature survey) still runs:
-use the nearest type and say so.
+If no type fits, use the nearest and say so.
 
 Ask only when the answer would change what you search or recommend, such as an
 ambiguous name or a missing must-have constraint. Ask everything in one message.
@@ -44,16 +43,20 @@ name what is missing.
 
 ## 2. Search
 
-**Quick**: one round of tool calls, with no subagents and no reference files. Search, or
-run the command that settles it, open the source that owns the fact if the search did
-not show it, and answer. Output of a command you ran counts as a source: show it.
+No web access: use local sources, or say you cannot research this. Never answer from
+memory.
+
+**Quick**: one round of tool calls, with no subagents and no reference files. Open the
+source that owns the fact or run the command that settles it, else search. Show command
+output you rely on. If you rely on a search result you did not open, say so.
 
 **Standard**: search yourself, with no subagents, in at most three rounds of tool calls,
 issuing all the calls of a round together:
 
 1. Search every topic.
 2. Open the pages that own the claims.
-3. Reopen or cross-check anything the answer rests on that is still shaky.
+3. Check the claims that would change the answer if wrong against those pages, and
+   cross-check the shaky ones.
 
 **Deep**: you coordinate. Get the current time and set these deadlines from it:
 
@@ -67,11 +70,11 @@ issuing all the calls of a round together:
 
 Group the topics into at most 4 searchers by how much reading each needs: a searcher can
 take several small topics, and a large one gets its own. Brief each with
-[researcher.md](references/researcher.md) and run them in parallel. Where your agent
-lets you pick a subagent's model, give searchers a fast one.
+[researcher.md](references/researcher.md) and run them in parallel. If you can pick
+their model, use a mid-tier one: the smallest stop before opening pages.
 
-If your agent has no subagents, work through the same briefs yourself, and tell the user
-the time limit may not hold.
+Without subagents, work through the same briefs yourself, and tell the user that the time
+limit may not hold and nobody independent checked the result.
 
 **Topics**, for standard and deep:
 
@@ -83,16 +86,13 @@ the time limit may not hold.
 
 ## 3. Evaluate
 
-**Standard**: check the claims the answer rests on, those that would change it if wrong,
-against the pages you opened.
-
 **Deep**: a fresh subagent briefed with [evaluator.md](references/evaluator.md) judges
-what the searchers brought back. Give it the user's question and the notes files,
-without your conclusion. If it lists open questions and it is before 3:00, send them to
-new searchers once, and check what they bring back yourself.
+what the searchers brought back. Do not give it your conclusion. If it lists open
+questions and it is before 3:00, send them to new searchers once, and check what they
+bring back yourself.
 
-Fix or drop what fails. This step is done when every claim the answer rests on is
-confirmed, fixed, dropped or marked **unconfirmed**.
+At every depth, fix or drop what fails. A lead nobody opened is dropped or marked
+**unconfirmed**.
 
 ## 4. Answer
 
