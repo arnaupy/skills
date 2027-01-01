@@ -1,37 +1,28 @@
 # Skills
 
-Agent skills I build and use. Small, readable, and easy to change.
+Skills I build and use with AI agents. Small, readable, easy to change, and not tied to one provider.
 
 There is one so far: **`teach`**, a tutor that makes you think instead of handing you the answer.
 
 ## Install
 
-In Claude Code:
+It works in any agent that supports [Agent Skills](https://agentskills.io). Run this and pick yours from the list (Cursor, OpenCode, Windsurf, Amp and many more):
+
+```bash
+npx skills@latest add arnaupy/skills -g
+```
+
+`-g` makes it available in all your projects. Or use your agent's own installer:
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```
 /plugin marketplace add arnaupy/skills
 /plugin install arnaupy-skills@arnaupy
 ```
 
-Start a new session, then ask it to teach you something:
-
-```
-/arnaupy-skills:teach git rebasing
-```
-
-"Teach me git rebasing" works too.
-
-<details>
-<summary>Other agents</summary>
-
-```bash
-npx skills@latest add arnaupy/skills
-```
-
-</details>
-
-<details>
-<summary>Update</summary>
+Update:
 
 ```
 /plugin marketplace update arnaupy
@@ -39,6 +30,48 @@ npx skills@latest add arnaupy/skills
 ```
 
 </details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add arnaupy/skills
+codex plugin add arnaupy-skills@arnaupy
+```
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong></summary>
+
+```bash
+copilot plugin marketplace add arnaupy/skills
+copilot plugin install arnaupy-skills@arnaupy
+```
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong></summary>
+
+```bash
+gemini skills install https://github.com/arnaupy/skills.git --path skills
+```
+
+</details>
+
+<details>
+<summary><strong>A chat app without skills</strong></summary>
+
+Paste the contents of [SKILL.md](skills/teach/SKILL.md) into a new chat, then say what you want to learn.
+
+</details>
+
+Pick one way per agent, or you'll get the skill twice. Then start a new session and say:
+
+```
+teach me git rebasing
+```
 
 ## teach
 
