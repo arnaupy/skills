@@ -1,5 +1,6 @@
 {
   "name": "arnaupy-skills",
   "description": "Arnau's agent skills",
-  "author": { "name": "Arnau Perez" }
+  "author": { "name": "Arnau Perez" },
+  "license": "MIT"
 }

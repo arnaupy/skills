@@ -23,6 +23,6 @@ To get later changes, run `/plugin marketplace update arnaupy`, then `/plugin up
 2. Add a row to the table above.
 3. Run `claude plugin validate .`
 
-## Credits
+## License
 
-`socratic-tutor` is based on a skill by Jane Street, used under the [MIT License](skills/socratic-tutor/LICENSE.md).
+[MIT](LICENSE). `socratic-tutor` is based on a skill by Jane Street, also under MIT, and keeps its [original license notice](skills/socratic-tutor/LICENSE.md).
