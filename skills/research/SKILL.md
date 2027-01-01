@@ -43,8 +43,8 @@ name what is missing.
 
 ## 2. Search
 
-No web access: use local sources, or say you cannot research this. Never answer from
-memory.
+Search the web, unless the user limited the sources. Never answer from memory: if your
+agent cannot reach the web, use local sources or say you cannot research this.
 
 **Quick**: one round of tool calls, with no subagents and no reference files. Open the
 source that owns the fact or run the command that settles it, else search. Show command
