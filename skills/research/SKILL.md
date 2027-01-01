@@ -125,7 +125,8 @@ Where it goes, unless the user said otherwise:
 - **quick** and **standard**: in chat.
 - **deep**: an HTML report, with a short summary and its path in chat.
 
-Save files where the project keeps its notes, else in `research/`.
+Save only the final report in the project: where it keeps its notes, else in `research/`.
+Working notes stay in a temporary folder.
 
 The HTML report is one self-contained file: the short answer at the top, then the table,
 then the detail in under 600 words. Render it in the chat too if your agent can.
