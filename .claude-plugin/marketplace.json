@@ -1,0 +1,12 @@
+{
+  "name": "arnaupy",
+  "owner": { "name": "Arnau Perez" },
+  "metadata": { "description": "Arnau's agent skills" },
+  "plugins": [
+    {
+      "name": "arnaupy-skills",
+      "source": "./",
+      "description": "Arnau's agent skills"
+    }
+  ]
+}
