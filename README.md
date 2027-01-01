@@ -1,8 +1,12 @@
 # Skills
 
-Skills I build and use with AI agents. Small, readable, easy to change, and not tied to one provider.
+**Stop nodding along to AI. `/teach` makes it question you until you can explain it yourself.**
 
-There is one so far: **`teach`**, a tutor that makes you think instead of handing you the answer.
+AI explains things so well that it feels like learning. A week later, it's gone. [`teach`](skills/teach/SKILL.md) turns that around: it asks, you answer in your own words, and it won't move on until you can say why.
+
+<img src="docs/skill-map.svg" alt="Skill map for Git: commits 5 of 5, branches 4, merging 3, rebasing 2 and marked as now, resolving conflicts 1" width="640">
+
+Free and open source, for Claude Code, Codex, Cursor and more. It's the first skill here, and more will follow.
 
 ## Install
 
@@ -73,13 +77,7 @@ Pick one way per agent, or you'll get the skill twice. Then start a new session 
 teach me git rebasing
 ```
 
-## teach
-
-Ask an AI to explain something and it will. You read it, nod, and a week later it's gone. Recognizing an answer is not the same as knowing it.
-
-[`teach`](skills/teach/SKILL.md) works the other way round. It asks, you answer in your own words, and it doesn't move on until you can say why.
-
-<img src="docs/skill-map.svg" alt="Skill map for Git: commits 5 of 5, branches 4, merging 3, rebasing 2 and marked as now, resolving conflicts 1" width="640">
+## How a lesson works
 
 1. **It finds your level.** Up to five short questions. "I don't know" is a useful answer.
 2. **It draws your map.** Every subskill from 0 to 5, what depends on what, and where you are now.
