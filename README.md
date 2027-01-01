@@ -42,20 +42,20 @@ codex plugin add arnaupy-skills@arnaupy
 </details>
 
 <details>
-<summary><strong>GitHub Copilot CLI</strong></summary>
+<summary><strong>Cursor</strong></summary>
 
 ```bash
-copilot plugin marketplace add arnaupy/skills
-copilot plugin install arnaupy-skills@arnaupy
+npx skills@latest add arnaupy/skills -g -a cursor
 ```
 
 </details>
 
 <details>
-<summary><strong>Gemini CLI</strong></summary>
+<summary><strong>GitHub Copilot CLI</strong></summary>
 
 ```bash
-gemini skills install https://github.com/arnaupy/skills.git --path skills
+copilot plugin marketplace add arnaupy/skills
+copilot plugin install arnaupy-skills@arnaupy
 ```
 
 </details>
