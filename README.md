@@ -6,7 +6,7 @@ AI explains things so well that it feels like learning. A week later, it's gone.
 
 <img src="docs/skill-map.svg" alt="Skill map for Git: commits 5 of 5, branches 4, merging 3, rebasing 2 and marked as now, resolving conflicts 1" width="640">
 
-Free and open source, for Claude Code, Codex, Cursor and more. It's the first skill here, and more will follow.
+Free and open source, for Claude Code, Codex, Cursor and more.
 
 ## Install
 
