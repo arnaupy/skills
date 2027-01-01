@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Skill map</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:15px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText);--on:var(--chart-1,#3b82f6)}
+p{margin:0 0 8px}b{display:block;font-size:20px;line-height:1.3}
+div{overflow-x:auto}svg{display:block;width:100%;min-width:540px;height:auto}
+text{fill:currentColor;text-anchor:middle;font-size:14px}.l{font-size:17px;font-weight:700}
+.e{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:2}
+.t{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-width:5}.v{fill:none;stroke:var(--on);stroke-width:5;stroke-linecap:round}
+.now{fill:var(--on);fill-opacity:.28}.c{font-weight:700}.now+.t{stroke-opacity:.3}
+</style></head><body><p id="head"></p><div id="map"></div>
+<script>
+// Edit only these three values. needs: the direct prerequisites, by name.
+// CURRENT: the exact name of a skill, or "" if none.
+const TOPIC = "Topic";
+const CURRENT = "subskill B";
+const SKILLS = [
+  { name: "subskill A", level: 4, needs: [] },
+  { name: "subskill B", level: 3, needs: ["subskill A"] },
+  { name: "subskill C", level: 1, needs: ["subskill B"] },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const by = Object.fromEntries(SKILLS.map(s => [s.name, s]));
+const depth = (s, seen = []) => seen.includes(s) ? 0 :
+  Math.max(-1, ...s.needs.filter(n => by[n]).map(n => depth(by[n], [...seen, s]))) + 1;
+const cols = [];
+SKILLS.forEach(s => (cols[s.col = depth(s)] ??= []).push(s));
+const rows = Math.max(...cols.map(c => c.length)), W = 720, H = rows * 120, R = 28, C = 2 * Math.PI * R;
+cols.forEach((c, i) => c.forEach((s, j) => {
+  s.x = W * (i + .5) / cols.length;
+  s.y = H * (j + .5) / c.length - 6;
+}));
+const lines = n => n.length > 15 && n.includes(" ")
+  ? [n.slice(0, n.lastIndexOf(" ")), n.slice(n.lastIndexOf(" ") + 1)] : [n];
+const edges = SKILLS.flatMap(s => s.needs.filter(n => by[n]).map(n => {
+  const a = by[n], m = (a.x + s.x) / 2;
+  return `<path class="e" d="M${a.x + R + 4} ${a.y}C${m} ${a.y} ${m} ${s.y} ${s.x - R - 10} ${s.y}" marker-end="url(#tip)"/>`;
+}));
+const nodes = SKILLS.map(s => `<circle class="${s.name === CURRENT ? "now" : ""}" fill="none" cx="${s.x}" cy="${s.y}" r="${R}"/>
+<circle class="t" cx="${s.x}" cy="${s.y}" r="${R}"/>${s.level ? `<circle class="v" cx="${s.x}" cy="${s.y}" r="${R}" stroke-dasharray="${C * s.level / 5} ${C}" transform="rotate(-90 ${s.x} ${s.y})"/>` : ""}
+<text class="l" x="${s.x}" y="${s.y + 6}">${s.level}</text>${lines(s.name).map((t, i) => `<text class="${s.name === CURRENT ? "c" : ""}" x="${s.x}" y="${s.y + R + 20 + i * 17}">${esc(t)}</text>`).join("")}${s.name === CURRENT ? `<text class="c" x="${s.x}" y="${s.y - R - 10}">Now</text>` : ""}`);
+const pct = Math.round(SKILLS.reduce((t, s) => t + s.level, 0) / SKILLS.length * 20);
+head.innerHTML = `${esc(TOPIC)}, ${pct}% overall` + (by[CURRENT] ? `<b>Now: ${esc(CURRENT)}, level ${by[CURRENT].level} of 5</b>` : "");
+map.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(SKILLS.map(s => `${s.name} ${s.level} of 5`).join(", "))}"><defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor" fill-opacity=".5"/></marker></defs>${edges.join("")}${nodes.join("")}</svg>`;
+</script></body></html>

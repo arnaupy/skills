@@ -15,7 +15,7 @@ To get later changes, run `/plugin marketplace update arnaupy`, then `/plugin up
 
 | Skill | What it does |
 | - | - |
-| [socratic-tutor](skills/socratic-tutor/SKILL.md) | Teaches a topic to mastery by asking questions, with a skill map and spaced review |
+| [teach](skills/teach/SKILL.md) | Teaches a topic to mastery by asking questions, with a skill map and spaced review |
 
 ## Add a skill
 
@@ -25,4 +25,4 @@ To get later changes, run `/plugin marketplace update arnaupy`, then `/plugin up
 
 ## License
 
-[MIT](LICENSE). `socratic-tutor` is based on a skill by Jane Street, also under MIT, and keeps its [original license notice](skills/socratic-tutor/LICENSE.md).
+[MIT](LICENSE). `teach` is based on the `socratic-tutor` skill by Jane Street, also under MIT, and keeps its [original license notice](skills/teach/LICENSE.md).
