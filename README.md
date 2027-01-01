@@ -6,6 +6,8 @@ AI explains things so well that it feels like learning. A week later, it's gone.
 
 <img src="docs/skill-map.svg" alt="Skill map for Git: commits 5 of 5, branches 4, merging 3, rebasing 2 and marked as now, resolving conflicts 1" width="640">
 
+There is also [`research`](#research), which answers a question with checked, linked sources.
+
 Free and open source, for Claude Code, Codex, Cursor and more.
 
 ## Install
@@ -77,6 +79,12 @@ Pick one way per agent, or you'll get the skill twice. Then start a new session 
 teach me git rebasing
 ```
 
+or
+
+```
+/research should I use Playwright or Cypress for a new web app?
+```
+
 ## How a lesson works
 
 1. **It finds your level.** Up to five short questions. "I don't know" is a useful answer.
@@ -107,11 +115,33 @@ A question looks like this:
 
 It started from Jane Street's `socratic-tutor` skill. I then reworked it using Plato's dialogues, learning research and studies of AI tutors. In [one experiment with 400 adults](https://arxiv.org/abs/2611.20061), people taught by a Socratic AI tutor scored higher than people given explanations, though it took them nearly twice as long. That study tested a different tutor, not this one.
 
+## Research
+
+[`research`](skills/research/SKILL.md) searches the web and gives you a short answer with a link for each claim. It tells you what it couldn't confirm. It's meant to run only when you call it by name.
+
+It picks the depth from your question, or you can say it:
+
+| Depth | For | Aims for | You get |
+| - | - | - | - |
+| `quick` | One fact | 15 seconds | An answer in chat |
+| `standard` | Comparing a few options | 1 minute | An answer in chat |
+| `deep` | Broad or important questions | 5 minutes | An HTML report and a summary in chat |
+
+For `deep`, several agents search in parallel, another checks the main claims, and a last one checks the result against your question. If your agent can't run subagents, it does these steps itself and may take longer.
+
+Name the sources you prefer and it searches them first. Say "only" and it stays there:
+
+```
+/research deep: what open-source tools exist for self-hosted web analytics? Only search GitHub.
+```
+
+It needs no API keys, just an agent that can search the web. For GitHub repos it looks at recent activity as well as stars.
+
 ## Make it yours
 
 Fork it and change it. Each skill is a folder in `skills/` with a `SKILL.md`, and new folders are picked up automatically. Run `claude plugin validate .` to check your changes.
 
-Found a lesson that went wrong? [Open an issue](https://github.com/arnaupy/skills/issues) with the topic and what the tutor said.
+Found a lesson or an answer that went wrong? [Open an issue](https://github.com/arnaupy/skills/issues) with what you asked and what it said.
 
 ## License
 
